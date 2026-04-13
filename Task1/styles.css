@@ -1,10 +1,12 @@
-/* Task:
-   Improve the table styling.
-   - Create a clean card-like layout
-   - Improve table readability
-   - Set required column widths
-   - Add hover + zebra striping
-*/
+/* ───────────────────────────────────────────────────────
+   Task 1 – Sortable Employee Parking Table
+   Design decisions:
+   - Card-like container with subtle shadow for depth
+   - Zebra-striped rows for scanability
+   - Hover highlight for active-row feedback
+   - Sortable headers get a pointer cursor + underline hint
+   - Active sort column uses a bolder background
+   ─────────────────────────────────────────────────────── */
 
 :root {
   color-scheme: light;
@@ -17,7 +19,7 @@
 body {
   margin: 0;
   padding: 24px;
-  font-family: Arial, sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background: #f6f7fb;
   color: #1f2937;
 }
@@ -35,15 +37,19 @@ h1 {
 .subtitle {
   margin: 0 0 16px;
   color: #4b5563;
+  font-size: 0.9rem;
 }
 
+/* ── Card shell ──────────────────────────────────────── */
 .table-shell {
-  background: white;
+  background: #ffffff;
   border: 1px solid #d1d5db;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
+/* ── Table base ──────────────────────────────────────── */
 .employee-table {
   width: 100%;
   border-collapse: collapse;
@@ -52,19 +58,83 @@ h1 {
 
 .employee-table th,
 .employee-table td {
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-bottom: 1px solid #e5e7eb;
   text-align: left;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* ── Header ──────────────────────────────────────────── */
 .employee-table th {
   background: #f3f4f6;
   font-weight: 600;
+  font-size: 0.85rem;
+  color: #374151;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  letter-spacing: 0.03em;
+  user-select: none;
 }
 
-/* TODO: set required widths:
-   Name 28%, Department 22%, Role 28%, Start Date 12%, Monthly Fee 10%
-*/
+/* ── Column widths (as specified) ────────────────────── */
+.employee-table th:nth-child(1),
+.employee-table td:nth-child(1) {
+  width: 28%;
+}
 
-/* TODO: improve sortable header states and active sort indicator visibility */
+.employee-table th:nth-child(2),
+.employee-table td:nth-child(2) {
+  width: 22%;
+}
+
+.employee-table th:nth-child(3),
+.employee-table td:nth-child(3) {
+  width: 28%;
+}
+
+.employee-table th:nth-child(4),
+.employee-table td:nth-child(4) {
+  width: 12%;
+}
+
+.employee-table th:nth-child(5),
+.employee-table td:nth-child(5) {
+  width: 10%;
+}
+
+/* ── Zebra striping ──────────────────────────────────── */
+.employee-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* ── Row hover ───────────────────────────────────────── */
+.employee-table tbody tr:hover {
+  background: #eef2ff;
+  transition: background 0.15s ease;
+}
+
+/* ── Sortable header interaction ─────────────────────── */
+.employee-table th[data-sortable="true"] {
+  cursor: pointer;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.employee-table th[data-sortable="true"]:hover {
+  background: #e5e7eb;
+}
+
+/* ── Active sort column indicator ────────────────────── */
+.employee-table th.sort-active {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+/* ── Remove bottom border from last row ──────────────── */
+.employee-table tbody tr:last-child td {
+  border-bottom: none;
+}
