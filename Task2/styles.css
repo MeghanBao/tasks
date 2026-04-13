@@ -1,6 +1,11 @@
-/* Task:
-   Improve board layout and drag/drop visual feedback.
-*/
+/* ───────────────────────────────────────────────────────
+   Task 2 – Kanban Ticket Board
+   Design decisions:
+   - Columns are clear cards with rounded corners + shadow
+   - Tickets show a left colour accent for priority at a glance
+   - Drag feedback: ticket becomes semi-transparent, cursor changes
+   - Dropzone highlight: dashed blue border while a card hovers over
+   ─────────────────────────────────────────────────────── */
 
 * {
   box-sizing: border-box;
@@ -9,8 +14,8 @@
 body {
   margin: 0;
   padding: 24px;
-  font-family: Arial, sans-serif;
-  background: #f8fafc;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f0f4f8;
   color: #111827;
 }
 
@@ -21,46 +26,122 @@ body {
 
 h1 {
   margin: 0 0 8px;
+  font-size: 1.4rem;
 }
 
 .subtitle {
   margin: 0 0 16px;
   color: #4b5563;
+  font-size: 0.9rem;
 }
 
+/* ── Board grid ──────────────────────────────────────── */
 .board {
   display: grid;
   grid-template-columns: repeat(3, minmax(220px, 1fr));
-  gap: 12px;
+  gap: 16px;
 }
 
+/* ── Column cards ────────────────────────────────────── */
 .column {
   border: 1px solid #d1d5db;
-  border-radius: 10px;
+  border-radius: 12px;
   background: #ffffff;
   min-height: 420px;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
 }
 
 .column > header {
-  padding: 12px;
+  padding: 14px 16px;
   border-bottom: 1px solid #e5e7eb;
   font-weight: 600;
+  font-size: 0.95rem;
   background: #f9fafb;
+  letter-spacing: 0.02em;
 }
 
+/* Header accent per status */
+.column[data-status="todo"] > header {
+  border-top: 3px solid #6366f1;
+}
+
+.column[data-status="inprogress"] > header {
+  border-top: 3px solid #f59e0b;
+}
+
+.column[data-status="done"] > header {
+  border-top: 3px solid #10b981;
+}
+
+/* ── Drop zone ───────────────────────────────────────── */
 .dropzone {
+  flex: 1;
   min-height: 360px;
-  padding: 10px;
+  padding: 12px;
+  transition: background 0.15s ease;
 }
 
+/* Visual feedback when a card hovers over the zone */
+.dropzone.drag-over {
+  background: #eef2ff;
+  border: 2px dashed #818cf8;
+  border-radius: 0 0 12px 12px;
+}
+
+/* ── Ticket cards ────────────────────────────────────── */
 .ticket {
-  border: 1px solid #d1d5db;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
-  padding: 10px;
+  padding: 12px 14px;
   margin-bottom: 10px;
   background: #fff;
+  cursor: grab;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+  border-left: 4px solid transparent;
 }
 
-/* TODO: improve ticket/card style and add stronger interaction states */
-/* TODO: add visible dropzone highlight while drag is over it */
+.ticket:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.ticket:active {
+  cursor: grabbing;
+}
+
+/* Priority colour accent on the left border */
+.ticket[data-priority="high"] {
+  border-left-color: #ef4444;
+}
+
+.ticket[data-priority="medium"] {
+  border-left-color: #f59e0b;
+}
+
+.ticket[data-priority="low"] {
+  border-left-color: #22c55e;
+}
+
+/* Dragging state */
+.ticket.dragging {
+  opacity: 0.45;
+  transform: scale(0.97);
+}
+
+.ticket strong {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.ticket > div {
+  margin: 4px 0;
+  font-size: 0.95rem;
+}
+
+.ticket small {
+  color: #9ca3af;
+  font-size: 0.8rem;
+}
